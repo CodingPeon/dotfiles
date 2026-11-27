@@ -1,0 +1,11 @@
+---
+description: How to write tests
+globs:
+alwaysApply: true
+---
+
+Rules:
+
+- tests must be deterministic.
+    - they cannot that depend on timing
+    - CI might have high load which cause them to be flaky

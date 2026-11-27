@@ -25,7 +25,7 @@ A registry holds **rows, entries and ids**. It has these parts and no others:
 
 | part | holds | present |
 |---|---|---|
-| the `# INDEX — <feature>` title, and under it a one-line pointer to `index.template.md` by filename | the registry's identity, and where its schema lives | always |
+| the `# INDEX — <feature>` title, and under it a one-line pointer to `shared/index.template.md` by filename | the registry's identity, and where its schema lives | always |
 | `## Plans` | one row per plan file | always |
 | `**Burned ids:**` | ids of dropped plans, comma-separated, or `—` | always |
 | `## Backlog — specced, not yet planned` | one entry per specced unit that has no plan file | always |
@@ -74,8 +74,9 @@ what a status *means* — a status names the phase that acts next.
       the other. Siblings never match (`§10.2` and `§10.3` are unrelated).
   - So when a plan implements a whole section, `§10` alone is enough — listing every child is
     redundant.
-  - A plan may cover a section only **partly** — `covers` says "this plan touches §10.2", not
-    "§10.2 is finished". Completeness lives in `IMPLEMENTATION_NOTES.md`.
+  - **A section split across plans has an owner for every part.** A plan that builds only part of a
+    section names it in `covers`; each remaining part MUST be in another row's or a Backlog entry's
+    `covers`. A part with no owner is a coverage hole that the id cross-check cannot see.
   - **`covers` names the sections a row's LIVE work implements.** Many rows may name one section, but
     every one of them must still have live work in it. When a revision kills part of a row's work,
     `covers` narrows to what survives, so a section whose built work is still correct never loses its

@@ -1,0 +1,14 @@
+{
+  "name": "calvin-plugins",
+  "description": "Personal agent plugins.",
+  "owner": {
+    "name": "Calvin Ngan"
+  },
+  "plugins": [
+    {
+      "name": "workflow",
+      "source": "./workflow",
+      "description": "Phase-based development loop with durable artifacts passed between fresh single-purpose sessions."
+    }
+  ]
+}

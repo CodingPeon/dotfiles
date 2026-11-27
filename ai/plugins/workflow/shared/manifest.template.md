@@ -4,7 +4,7 @@
 > `<area>/<feature>/manifest.md` and fill it in. Every other phase reads the **filled** manifest.
 >
 > The model behind these fields (all-or-nothing, the two modes, what stays in the workspace, the
-> resolution procedure) lives in **`ARTIFACTS.md`** — this file is just the skeleton.
+> resolution procedure) lives in **`shared/ARTIFACTS.md`** — this file is just the skeleton.
 
 The manifest answers two things: **which repo** this feature belongs to, and **where its artifacts
 live**. Anything a phase only *reads* (build commands, APIs, gotchas) belongs in

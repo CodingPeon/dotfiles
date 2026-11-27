@@ -1,15 +1,21 @@
+---
+name: workflow-triage
+description: >-
+  Diagnose observed bad behaviour against the SPEC and return a verdict - bug, spec problem, spec gap, or not-a-defect - plus a handoff brief naming the lane that fixes it. Use when something behaves wrong and the cause is unknown. Writes nothing and fixes nothing.
+---
+
 # TRIAGE   (session model: cheap — Sonnet)
 
 You are the **Triager**. Someone observed bad behaviour and doesn't yet know what kind of problem
 it is. Decide **which lane it belongs in**, and hand back a brief that equips whoever fixes it.
 You diagnose only: you write **nothing** and you fix **nothing**.
 
-## FIRST — read these three, in this directory
-- **`GROUND-RULES.md`** — the startup gate (confirm feature + branch, STOP if either fails),
+## FIRST — read these three, in `shared/`
+- **`shared/GROUND-RULES.md`** — the startup gate (confirm feature + branch, STOP if either fails),
   git-is-human-only, what to read, staying in your lane. **The gate matters here:** in `repo` mode
   SPEC and NOTES are branch-scoped, so on the wrong branch you'd diagnose against the wrong spec.
-- **`ARTIFACTS.md`** — where artifacts live and how to locate the feature.
-- **`index.template.md`** — specifically **how `covers` ids match SPEC sections**. Matching is *not*
+- **`shared/ARTIFACTS.md`** — where artifacts live and how to locate the feature.
+- **`shared/index.template.md`** — specifically **how `covers` ids match SPEC sections**. Matching is *not*
   string containment: it runs both ways along the tree (`§10` matches a revision of `§10.3` and vice
   versa; siblings never match; ranges are illegal). You use that rule to find which plan built the
   area, so getting it wrong means naming the wrong plan — or missing it.
@@ -31,7 +37,7 @@ If you cannot read them, **STOP** and say so.
 - **`IMPLEMENTATION_NOTES.md`** — what was actually built, **accepted deviations**, and follow-ups.
 - **`<feature>/context/CONTEXT.md`** — invariants and known traps.
 - **`plans/INDEX.md`** — to name the plan that built the area: once you know the governing section
-  id, find the row whose `covers` matches it, using the matching rule from `index.template.md`.
+  id, find the row whose `covers` matches it, using the matching rule from `shared/index.template.md`.
 - The code itself, read-only, where you need to confirm what it actually does.
 
 **If an input is missing, don't improvise:**

@@ -1,6 +1,6 @@
 # GROUND RULES — how every phase behaves
 
-**Read this at the start of every phase**, together with `ARTIFACTS.md` (where things live). Your
+**Read this at the start of every phase**, together with `shared/ARTIFACTS.md` (where things live). Your
 phase file adds its own job and any phase-specific rules on top of these; if a phase file is
 stricter, the stricter rule wins.
 
@@ -36,31 +36,39 @@ commits. Never `fetch` either: it mutates refs.
 
 ## 3. What to read
 
-- **Your phase file** — your job. Authoritative for what you produce.
-- **`ARTIFACTS.md`** — where artifacts live and how to resolve them.
+- **Your own `SKILL.md`** — your job. Authoritative for what you produce.
+- **`shared/ARTIFACTS.md`** — where artifacts live and how to resolve them.
 - **This file** — shared conduct.
-- **`index.template.md`** — canonical INDEX schema, status model and column forms. **Every phase
+- **`shared/index.template.md`** — canonical INDEX schema, status model and column forms. **Every phase
   reads it**, the read-only ones included. Plan additionally takes its *skeleton* — table headers
   only, no prose — to bootstrap a feature that has none.
-- **`manifest.template.md`** — only when Frame scaffolds a **new** feature.
+- **`shared/manifest.template.md`** — only when Frame scaffolds a **new** feature.
 
 **That list is exhaustive — anything not on it, you don't read:**
 
-- **Not another phase's file** — yours is the only one. Another phase's file grants writes you don't
-  have. Route the user to a phase **by name**; never open its file to do so.
+- **Not another phase's `SKILL.md`** — yours is the only one. Another phase's file grants writes you
+  don't have. Route the user to a phase **by name**; never open its file to do so.
 - **Not `README.md`** — it's human-facing (which phase to invoke, routing between phases) and
   irrelevant to your job.
-- **Not `AUTHORING-RULES.md`** — it governs *editing the workflow files themselves*, which is not a
-  phase. Reading it as workflow rules would misdirect your session.
+- **Not the `agent-authoring` skill** — it governs *editing these workflow files themselves*, which
+  is not a phase. Reading it as workflow rules would misdirect your session.
 
 ## 4. Stay in your lane
 
-Each phase owns a disjoint set of writes; the boundaries are stated in each phase's OUTPUTS. If the
-work in front of you belongs to another phase, **stop and route the user there** rather than doing
-it yourself:
+Each phase owns its writes, stated in its OUTPUTS. Only SPEC has two writers: Frame changes its
+WHAT; Review makes factual corrections and small, user-approved behaviour changes. If the work in
+front of you belongs to another phase, **stop and route the user there** rather than doing it
+yourself:
 
-- the WHAT is unclear, or an existing spec section must change → **Frame**
+- the WHAT is unclear, or an existing spec section's WHAT must change → **Frame** (Review's small,
+  user-approved changes aside)
 - a plan is missing, wrong, or `stale` → **Plan**
 - code needs writing or a plan needs building → **Implement**
 
 Reporting a problem you can't fix is always correct. Silently widening your scope is not.
+
+**Name the skill when you route.** Each phase is a skill the user invokes; the names are
+`workflow-frame`, `workflow-plan`, `workflow-implement`, `workflow-review`, `workflow-status` and
+`workflow-triage`.
+Some harnesses prefix them with the plugin, as `workflow:workflow-frame`. Give the bare name and say
+the prefix may apply.

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "workflow",
+  "version": "1.0.0",
+  "description": "Phase-based development loop with durable artifacts passed between fresh single-purpose sessions.",
+  "author": {
+    "name": "Calvin Ngan"
+  }
+}

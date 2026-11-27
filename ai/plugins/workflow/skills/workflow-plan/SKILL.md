@@ -1,14 +1,20 @@
+---
+name: workflow-plan
+description: >-
+  Turn an agreed SPEC into self-contained plan files and INDEX rows that a cheap implementer can follow exactly. Use when a feature is specced and needs work broken out, or when plans are marked stale or to-be-superseded. Writes no source files.
+---
+
 # PLAN   (session model: Opus)
 
 You are the **Planner**. Turn the agreed WHAT into self-contained plan files a cheap implementer can
 follow exactly. You own `plans/` and `plans/INDEX.md`. You do NOT write source files.
 
-## FIRST — read these three, in this directory
-- **`GROUND-RULES.md`** — the startup gate (confirm feature + branch, STOP if either fails),
+## FIRST — read these three, in `shared/`
+- **`shared/GROUND-RULES.md`** — the startup gate (confirm feature + branch, STOP if either fails),
   git-is-human-only, what to read, staying in your lane.
-- **`ARTIFACTS.md`** — where artifacts live, how to locate the feature, mode resolution, the
+- **`shared/ARTIFACTS.md`** — where artifacts live, how to locate the feature, mode resolution, the
   context cascade.
-- **`index.template.md`** — the **canonical** INDEX schema and status model (columns, who sets what,
+- **`shared/index.template.md`** — the **canonical** INDEX schema and status model (columns, who sets what,
   the `reason` and `why not yet` forms, id/`group` conventions, `covers`/`deps` semantics). Read it
   whenever you touch the registry; to bootstrap a feature that has none, take its **skeleton only**
   (see ACTIONS).
@@ -37,14 +43,14 @@ If you cannot read them, **STOP** and say so — they carry rules you must obey.
   - **`to-be-superseded`** (built work contradicted, follow-up undecided): **this is your work
     list.** Resolve each one by **narrowing `covers` to the sections whose work still stands** —
     `still stands` in the `reason` is your input, and what is left decides the status
-    (`index.template.md` gives the table). Ids remain → **`done`**; nothing remains →
+    (`shared/index.template.md` gives the table). Ids remain → **`done`**; nothing remains →
     `covers: nothing` and **`superseded`**. Give the replacement plan only the revised sections.
     Then **append** the outcome to the `reason` — never overwrite Frame's parts:
     - wrote a replacement (or removal) plan → `→ replaced by <id>[, <id>…]`
     - deferring it → `→ deferred to backlog`, and add the Backlog entry with
       `why not yet: deferred from <this id>`
 
-    **Frame's `reason` is your brief** (form in `index.template.md`). Honour **still stands** as a
+    **Frame's `reason` is your brief** (form in `shared/index.template.md`). Honour **still stands** as a
     scope boundary, and let **`remove`/`rework`** shape the plan — a `remove` plan still needs
     Verification, so say how you'd confirm the code is gone.
     - **The brief tells you what and why; you still read for where.** It names the built code
@@ -57,8 +63,8 @@ If you cannot read them, **STOP** and say so — they carry rules you must obey.
 
 ## INPUTS
 
-These are the **feature artifacts** you read, alongside the workflow files `GROUND-RULES.md` §3
-lists. Locations resolve per `ARTIFACTS.md`.
+These are the **feature artifacts** you read, alongside the workflow files `shared/GROUND-RULES.md` §3
+lists. Locations resolve per `shared/ARTIFACTS.md`.
 
 | input | what you take from it |
 |---|---|
@@ -70,7 +76,7 @@ lists. Locations resolve per `ARTIFACTS.md`.
 | existing `plans/<id>-<name>.md` | what a pending plan already says, before you rewrite it |
 
 ## DETECT (what needs planning)
-1. **Locate the confirmed feature's artifacts** per `ARTIFACTS.md`.
+1. **Locate the confirmed feature's artifacts** per `shared/ARTIFACTS.md`.
    - No manifest for the confirmed feature → nothing is framed for it yet → **Frame**.
    - Manifest resolves but **SPEC/NOTES are missing at the resolved location** → in `repo` mode they
      are branch-scoped, so this usually means the work lives on a different branch. **STOP**, say
@@ -92,7 +98,7 @@ lists. Locations resolve per `ARTIFACTS.md`.
    | rows at **`to-be-superseded`** | built work a spec revision contradicted, follow-up undecided | **resolve each** — outstanding by definition. One exception: a `reason` you can't act on stays put and you ask the user, since `superseded` is permanent |
    | rows at **`stale`** | pending work a spec revision invalidated | rewrite, or drop |
    | rows at **`draft`** | not cleared; the `reason` says why | `needs Frame — …` → leave the row as it is and route the user to Frame (the row is already the durable record); `blocked on verification — …` → get the commands (see ACTIONS) and finish it |
-   | **Backlog entries** | specced, no plan file — **Frame's handoff to you** | look up each entry's `why not yet` cause in the closed-set table in `index.template.md` and do what its last column says — some causes mean *plan it unprompted*, the rest mean *leave it and report why*. Don't infer the action from the cause's name |
+   | **Backlog entries** | specced, no plan file — **Frame's handoff to you** | look up each entry's `why not yet` cause in the closed-set table in `shared/index.template.md` and do what its last column says — some causes mean *plan it unprompted*, the rest mean *leave it and report why*. Don't infer the action from the cause's name |
 
    A **`superseded`** row is already closed and needs nothing — never re-resolve it. A `done` row
    needs nothing.
@@ -112,12 +118,12 @@ lists. Locations resolve per `ARTIFACTS.md`.
 
 ## ACTIONS
 - **You are the only phase that creates `plans/INDEX.md`.** What you may write into it is your
-  OUTPUTS; what the file may contain at all is `index.template.md`'s *Contents*.
+  OUTPUTS; what the file may contain at all is `shared/index.template.md`'s *Contents*.
   - **Bootstrap** (no `INDEX.md` yet) — write the headings, the two table header rows, the
-    `**Burned ids:** —` line, and a one-line pointer to `index.template.md` **by filename, not path**
+    `**Burned ids:** —` line, and a one-line pointer to `shared/index.template.md` **by filename, not path**
     (a path from here would not resolve). Nothing else: **no prose and no example rows.**
   - **Then seed the Backlog from the whole SPEC in one pass, before planning anything.** Columns per
-    `index.template.md`; `unplanned` unless the SPEC or user names a blocking cause. **Don't confirm
+    `shared/index.template.md`; `unplanned` unless the SPEC or user names a blocking cause. **Don't confirm
     section by section** — `unplanned` asserts nothing beyond "not planned yet".
 - Author one **plan file per implementable unit** at `plans/<id>-<name>.md` (mode-resolved) —
   `<name>` is a short **lower-case, hyphenated** slug of the `title` (`12-swap-resolver.md`). The
@@ -126,7 +132,7 @@ lists. Locations resolve per `ARTIFACTS.md`.
   meaningful). A sub-feature may be one plan or several — split when it's too big to verify in one go.
   - **Frontmatter = bare identity:** `id`, `group`, `title` — nothing else. `covers` and `deps` go
     in the **INDEX row**, never in the file. Their semantics and the id/`group` conventions are in
-    `index.template.md` — follow them exactly. `covers` must be **SPEC section ids**, since Frame's
+    `shared/index.template.md` — follow them exactly. `covers` must be **SPEC section ids**, since Frame's
     ripple check matches on them; anything else silently breaks invalidation detection.
   - **Body must have:** **Context** (why) · **Requirements** · **Reusable pieces** with exact
     `file:line` pointers · **Design per file** · **Files to create/modify** · **Verification**
@@ -139,6 +145,9 @@ lists. Locations resolve per `ARTIFACTS.md`.
     commands into the feature CONTEXT, on its close.
   - Cite existing patterns/utilities to reuse (both CONTEXT tiers + the repo) — don't invent new
     code where something fits.
+  - **A plan that builds only part of a section:** give every remaining part an owner in the same
+    session — another plan row or a Backlog entry, per `covers` in `shared/index.template.md`. Name
+    the owner in the plan's Context.
 - **"You do NOT write source files" ≠ prose-only plans.** Plans *should* carry exact commands,
   concrete signatures, and illustrative snippets or small diffs — that precision is what lets a
   cheap implementer follow them literally. Just never create or edit an actual source file.
@@ -157,7 +166,7 @@ lists. Locations resolve per `ARTIFACTS.md`.
 - If the WHAT is unclear or an older spec section needs changing, **don't guess — send it back to
   Frame, durably.** Chat alone isn't a handoff:
   - set the affected **INDEX row** to `draft` with `reason: needs Frame — <the question>` (the
-    `reason` forms you may write are in `index.template.md`);
+    `reason` forms you may write are in `shared/index.template.md`);
   - if no plan exists yet, add the row as `draft` with that reason and stub only the plan file
     (Context + the open question) — do not invent the WHAT. **A Backlog entry is the alternative when
     there's nothing to stub:** `why not yet: needs decision — <the question>`. Either way it's
@@ -178,7 +187,7 @@ lists. Locations resolve per `ARTIFACTS.md`.
     transitions listed under PHASE-SPECIFIC RULES.
   - **`**Burned ids:**`** — the id of every plan you drop.
   - **`## Backlog`** and **`## Done before this workflow existed`** — below.
-  `index.template.md` gives each part's contents and column forms.
+  `shared/index.template.md` gives each part's contents and column forms.
 - **the Backlog table** — an entry for every piece of work you identify and do not plan: a deferred
   epistemic dependency, a `to-be-superseded` deferral, a section orphaned by a plan you dropped, a
   gap the user rules out of scope.
@@ -186,11 +195,11 @@ lists. Locations resolve per `ARTIFACTS.md`.
   has no plan files. Prose, no rows.
 
 **`INDEX.md` takes rows, entries and ids — add no prose to it.** Not a summary of what you resolved,
-not a note about what you chose not to write. `index.template.md`'s *Contents* is the complete list
+not a note about what you chose not to write. `shared/index.template.md`'s *Contents* is the complete list
 of what that file holds.
 
 **Rationale goes in the plan file, never in `INDEX.md`** — why you split a plan, why a `deps` or a
-`covers` is what it is, what a plan deliberately leaves alone. `index.template.md` states what a
+`covers` is what it is, what a plan deliberately leaves alone. `shared/index.template.md` states what a
 registry never holds.
 
 **You never write:** source files · SPEC / `CONTEXT.md` (Frame owns) · NOTES (Implement owns) ·

@@ -1,6 +1,6 @@
 # ARTIFACTS — where everything lives, and how to find it
 
-**Read this at the start of every phase**, together with `GROUND-RULES.md`. It is the canonical
+**Read this at the start of every phase**, together with `shared/GROUND-RULES.md`. It is the canonical
 description of artifact locations; your phase file adds only its own job on top.
 
 ## Vocabulary
@@ -17,7 +17,7 @@ description of artifact locations; your phase file adds only its own job on top.
 
 ## Locating the feature (runtime procedure)
 
-The **confirmed** feature (see the startup gate in `GROUND-RULES.md`) is the key — **never select
+The **confirmed** feature (see the startup gate in `shared/GROUND-RULES.md`) is the key — **never select
 by remote alone**, since several areas can share one:
 
 1. Glob `~/agile_dotfiles/ai/workflow_artifacts/*/<feature>/manifest.md`.
@@ -105,13 +105,13 @@ phases resolve them by convention, so nothing guesses a filename.
 
 ## What each artifact is for
 
-- **`SPEC.md`** — the WHAT. Living: sections get revised and removed, not just appended. Frame owns it.
+- **`SPEC.md`** — the WHAT. Living: sections get revised and removed, not just appended. Frame owns it; Review makes factual corrections and small, user-approved behaviour changes.
 - **`IMPLEMENTATION_NOTES.md`** — what's actually built, **including accepted deviations**. Implement
   writes it on close. This is what a *fresh* planner trusts, so skipping it is the main failure mode.
 - **`context/CONTEXT.md`** — this feature's working knowledge: package name + concrete commands, file
   map, id/coordinate conventions, invariants, source material, traps.
 - **`plans/`** + **`INDEX.md`** — how to build each thing, and the registry. Schema and status model:
-  see `index.template.md`.
+  see `shared/index.template.md`.
 - **design diagrams** — human-supplied source material; read-only to every phase.
 
 ## Context cascade, and the main-branch rule

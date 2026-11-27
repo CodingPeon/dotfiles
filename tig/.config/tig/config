@@ -1,3 +1,6 @@
 set diff-options = --line-prefix=
+
+# Explicitly force line numbers across the main views
+set diff-view = line-number:yes,interval=1 text
 set stage-view = line-number:yes,interval=1 text
 
